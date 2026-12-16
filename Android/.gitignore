@@ -12,7 +12,7 @@ captures/
 *.aab
 
 # 交付用的 APK 不提交（308 MB > GitHub 100 MB 单文件限制）
-# 分发请用 GitHub Releases 或网盘，见 ../README_phone.md §4.1
+# 分发请用 GitHub Releases 或网盘，见 ../README.md §4.1
 # !OrganCloud-*.apk
 
 # 打包进 APK 的大资源（由 deploy/ 和 dataset_phone/ 拷进来，见 README.md §2.5）

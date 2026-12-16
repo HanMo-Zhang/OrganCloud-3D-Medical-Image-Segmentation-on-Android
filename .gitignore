@@ -1,6 +1,6 @@
 # ============================================================================
 #  仓库里**故意不放**大文件 / 衍生数据
-#  别人 clone 之后按 README_phone.md §3 自己生成（大约 5 分钟）
+#  别人 clone 之后按 README.md §3 自己生成（大约 5 分钟）
 # ============================================================================
 
 # --- 数据集预处理产物（4.4 GB）--------------------------------------------
@@ -34,7 +34,7 @@ Android/local.properties
 Android/app/build/intermediates/
 
 # 打包进 APK 的大资源（247 MB 模型 + 41 MB 示例病例）
-# 由 README_phone.md §3.2 的产物拷贝进来，见 Android/README.md §2.5
+# 由 README.md §3.2 的产物拷贝进来，见 Android/README.md §2.5
 Android/app/src/main/assets/models/
 Android/app/src/main/assets/dataset_phone/*
 # 例外：内置病例清单（385 B，代码依赖的配置，必须进 git）

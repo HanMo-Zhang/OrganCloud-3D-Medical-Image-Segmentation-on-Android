@@ -222,7 +222,7 @@ adb push ./backup/files /sdcard/Android/data/com.example.mobileseg/
 
 APK 会打包 **3 个模型 + 1 个示例病例**（约 287 MB）。
 这些文件**不在 git 仓库里**
-（见 [`../README_phone.md` §4.1](../README_phone.md#41-仓库里不包含的东西)）。
+（见 [`../README.md` §4.1](../README.md#41-仓库里不包含的东西)）。
 
 #### 最快：从 APK 里提取（1 秒）
 
@@ -241,7 +241,7 @@ cd Android
 #### 或者从流水线产物拷（约 15 分钟）
 
 ```bash
-# 假设 PROJECT_ROOT / DATA_ROOT 已设置（见 ../README_phone.md §3.1）
+# 假设 PROJECT_ROOT / DATA_ROOT 已设置（见 ../README.md §3.1）
 cd Android/app/src/main/assets
 
 # 1) 三个 ONNX 模型
@@ -846,7 +846,7 @@ private val builtInCases: List<String> by lazy {
 
 ## 10. 相关文档
 
-- [`../README_phone.md`](../README_phone.md) —— 项目总览、环境、快速开始
+- [`../README.md`](../README.md) —— 项目总览、环境、快速开始
 - [`../TRAIN_phone.md`](../TRAIN_phone.md) —— 训练侧完整流程
 - [`安装说明.txt`](安装说明.txt) —— 给最终用户的纯文本安装/使用说明
 
@@ -869,4 +869,4 @@ private val builtInCases: List<String> by lazy {
 > — 数据源：[Zenodo record 10047263](https://zenodo.org/records/10047263)
 
 完整说明（含本项目对数据的预处理）见
-[`../README_phone.md` §8](../README_phone.md#8-引用与许可)。
+[`../README.md` §8](../README.md#8-引用与许可)。

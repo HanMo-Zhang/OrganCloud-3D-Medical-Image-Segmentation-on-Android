@@ -3,7 +3,7 @@
 > 从 TotalSegmentator CT 原始数据，到手机可直接加载的 ONNX 模型 + 裸二进制数据。
 > 本文档覆盖 **数据准备 → 划分 → 训练 → 导出** 四个阶段的每一步。
 
-配套阅读：[`README_phone.md`](README_phone.md)（总览）、[`Android/README.md`](Android/README.md)（App 侧）
+配套阅读：[`README.md`](README.md)（总览）、[`Android/README.md`](Android/README.md)（App 侧）
 
 ---
 
@@ -24,7 +24,7 @@
 
 ## 1. 环境搭建
 
-> 这是 [`README_phone.md` §2](README_phone.md#2-前置条件) 的详细展开版，
+> 这是 [`README.md` §2](README.md#2-前置条件) 的详细展开版，
 > 只做一遍就行，不用重复执行。
 
 ### 1.1 创建 conda 环境
@@ -136,7 +136,7 @@ python prepare_data_phone.py \
     --out_dir   ./data/ts/npy
 ```
 
-> `$DATA_ROOT` 是你自己的数据集路径（结构见 [`README_phone.md` §2.4](README_phone.md#24-数据集获取)）。
+> `$DATA_ROOT` 是你自己的数据集路径（结构见 [`README.md` §2.4](README.md#24-数据集获取)）。
 > 后面的命令都沿用这个变量。
 
 | 参数 | 默认值 | 说明 |
