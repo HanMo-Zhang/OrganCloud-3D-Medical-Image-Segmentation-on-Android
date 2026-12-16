@@ -1,0 +1,71 @@
+# ============================================================================
+#  仓库里**故意不放**大文件 / 衍生数据
+#  别人 clone 之后按 README_phone.md §3 自己生成（大约 5 分钟）
+# ============================================================================
+
+# --- 数据集预处理产物（4.4 GB）--------------------------------------------
+# 由 prepare_data_phone.py 生成，102 例 × 2 个 .npy
+data/ts/npy/
+
+# --- 手机端裸二进制数据（877 MB）-----------------------------------------
+# 由 trans/dataset_trans.py 生成（22 个验证集病例 × 3 个文件）
+dataset_phone/
+
+# --- 导出的 ONNX 模型（247 MB）--------------------------------------------
+# 由 trans/weight_trans.py 生成
+deploy/
+
+# --- 训练权重（247 MB）---------------------------------------------------
+# 由 trainer.py 生成
+runs_phone/
+
+# ============================================================================
+#  Android 构建产物 / 打包资源
+# ============================================================================
+
+# Gradle 输出
+Android/build/
+Android/app/build/
+Android/.gradle/
+Android/.idea/
+Android/local.properties
+
+# build/ 中间产物（会重复拷贝 assets 里的模型）
+Android/app/build/intermediates/
+
+# 打包进 APK 的大资源（247 MB 模型 + 41 MB 示例病例）
+# 由 README_phone.md §3.2 的产物拷贝进来，见 Android/README.md §2.5
+Android/app/src/main/assets/models/
+Android/app/src/main/assets/dataset_phone/*
+# 例外：内置病例清单（385 B，代码依赖的配置，必须进 git）
+!Android/app/src/main/assets/dataset_phone/index.json
+
+# 交付用的 APK（308 MB，超过 GitHub 100 MB 单文件限制）
+# 要分发请用 GitHub Releases，或者放网盘
+Android/OrganCloud-*.apk
+
+# ============================================================================
+#  Python
+# ============================================================================
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg-info/
+.venv/
+venv/
+env/
+.pytest_cache/
+.ipynb_checkpoints/
+
+# ============================================================================
+#  编辑器 / 系统
+# ============================================================================
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*~
+.vscode/
+.idea/
+*.log

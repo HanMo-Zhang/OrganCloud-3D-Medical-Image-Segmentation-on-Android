@@ -1,0 +1,86 @@
+plugins {
+    id 'com.android.application'
+    id 'org.jetbrains.kotlin.android'
+}
+
+android {
+    namespace 'com.example.mobileseg'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId "com.example.mobileseg"
+        minSdk 24
+        targetSdk 34
+        versionCode 6
+        versionName "1.2.2"
+
+        // 只保留 arm64-v8a：APK 里有个 246 MiB 的模型，砍掉 3 个多余 ABI 的
+        // onnxruntime.so 能省 ~25 MiB。真机（GM1910 / Magic V2）都是 arm64。
+        // 要用 x86 模拟器调试的话，把下面这行注释掉。
+        ndk {
+            abiFilters 'arm64-v8a'
+        }
+    }
+
+    // 演示用签名（仓库里带了 keystore，方便直接 assembleRelease）
+    // 生产环境请改成从环境变量 / local.properties 读取
+    signingConfigs {
+        release {
+            storeFile file("../keystore/organcloud.jks")
+            storePassword "organcloud2024"
+            keyAlias "organcloud"
+            keyPassword "organcloud2024"
+        }
+    }
+
+    buildTypes {
+        release {
+            // 不开 minify：ORT 的 JNI 类名是运行时反射查找的，
+            // 混淆风险大于收益（APK 只小 2 MB 左右）
+            minifyEnabled false
+            shrinkResources false
+            signingConfig signingConfigs.release
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
+        debug {
+            // 用和 release 一样的签名 —— 这样 Android Studio 的 Run 能直接覆盖
+            // 手机上装过的 release 版（否则报 INSTALL_FAILED_UPDATE_INCOMPATIBLE）
+            signingConfig signingConfigs.release
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+    kotlinOptions {
+        jvmTarget = '17'
+    }
+
+    buildFeatures {
+        viewBinding true
+    }
+
+    // 关键：assets 里的 .onnx 不能被 AAPT 压缩
+    // 否则 ORT 读取时会失败（压缩过的 assets 无法直接映射）
+    androidResources {
+        noCompress 'onnx', 'bin', 'json'
+    }
+}
+
+dependencies {
+    implementation 'androidx.core:core-ktx:1.12.0'
+    implementation 'androidx.appcompat:appcompat:1.6.1'
+    implementation 'com.google.android.material:material:1.11.0'
+    implementation 'androidx.constraintlayout:constraintlayout:2.1.4'
+    implementation 'androidx.lifecycle:lifecycle-runtime-ktx:2.7.0'
+
+    // SAF 目录遍历（导入数据用）
+    implementation 'androidx.documentfile:documentfile:1.0.1'
+
+    // ONNX Runtime（完整版，支持 Erf 等算子）
+    // 不要用 onnxruntime-mobile，那是精简算子集，模型会加载失败
+    implementation 'com.microsoft.onnxruntime:onnxruntime-android:1.17.3'
+
+    implementation 'org.jetbrains.kotlinx:kotlinx-coroutines-android:1.7.3'
+}

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!--
+        必须用 Dark 而不是 DayNight！
+
+        布局背景是硬编码的深色 #101014（3D 点云视图需要暗底），
+        如果用 DayNight 并且在系统浅色模式下运行，文字/按钮会走浅色主题的
+        深色配色 -> 深色文字画在深色背景上完全看不见（GM1910 / Android 10 实测）。
+
+        强制 Dark 后，无论系统什么模式，文字永远是浅色。
+    -->
+    <style name="Theme.MobileSeg" parent="Theme.Material3.Dark.NoActionBar">
+        <item name="android:statusBarColor" tools:targetApi="l">@android:color/black</item>
+        <item name="android:navigationBarColor" tools:targetApi="l">@android:color/black</item>
+    </style>
+</resources>

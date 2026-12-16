@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Adaptive icon 前景层：一个由点云勾出的器官轮廓
+
+    构图（viewpor 108x108，安全区为中心 72x72）：
+      1. 中心渐变椭圆     -> 器官主体
+      2. 左上高光         -> 呼应 App 里的球面法线光照
+      3. 外圈 8 个大点    -> 点云表面
+      4. 内圈 8 个小点    -> 加密轮廓
+
+    App 的渲染管线就是「6 邻域提表面点 -> 球面法线着色」，
+    所以图标用"实心器官 + 环绕点云"来表达这件事。
+-->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- ==================== 器官主体 ==================== -->
+    <path android:pathData="M33,54 a21,16 0 1,0 42,0 a21,16 0 1,0 -42,0">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:type="linear"
+                android:startX="35"
+                android:startY="40"
+                android:endX="73"
+                android:endY="70">
+                <item android:offset="0" android:color="#FF66D9EF" />
+                <item android:offset="0.5" android:color="#FF29B6F6" />
+                <item android:offset="1" android:color="#FF00796B" />
+            </gradient>
+        </aapt:attr>
+    </path>
+
+    <!-- ==================== 左上高光 ==================== -->
+    <path
+        android:pathData="M44,47 a9,6.5 0 1,0 18,0 a9,6.5 0 1,0 -18,0"
+        android:fillColor="#40FFFFFF" />
+
+    <!-- ==================== 外圈点云（半径 2.6）==================== -->
+    <path android:pathData="M54,30 m-2.6,0 a2.6,2.6 0 1,0 5.2,0 a2.6,2.6 0 1,0 -5.2,0"
+        android:fillColor="#FFB3E5FC" />
+    <path android:pathData="M73,38 m-2.6,0 a2.6,2.6 0 1,0 5.2,0 a2.6,2.6 0 1,0 -5.2,0"
+        android:fillColor="#FFB3E5FC" />
+    <path android:pathData="M83,54 m-2.6,0 a2.6,2.6 0 1,0 5.2,0 a2.6,2.6 0 1,0 -5.2,0"
+        android:fillColor="#FFB3E5FC" />
+    <path android:pathData="M73,70 m-2.6,0 a2.6,2.6 0 1,0 5.2,0 a2.6,2.6 0 1,0 -5.2,0"
+        android:fillColor="#FFB3E5FC" />
+    <path android:pathData="M54,78 m-2.6,0 a2.6,2.6 0 1,0 5.2,0 a2.6,2.6 0 1,0 -5.2,0"
+        android:fillColor="#FFB3E5FC" />
+    <path android:pathData="M35,70 m-2.6,0 a2.6,2.6 0 1,0 5.2,0 a2.6,2.6 0 1,0 -5.2,0"
+        android:fillColor="#FFB3E5FC" />
+    <path android:pathData="M25,54 m-2.6,0 a2.6,2.6 0 1,0 5.2,0 a2.6,2.6 0 1,0 -5.2,0"
+        android:fillColor="#FFB3E5FC" />
+    <path android:pathData="M35,38 m-2.6,0 a2.6,2.6 0 1,0 5.2,0 a2.6,2.6 0 1,0 -5.2,0"
+        android:fillColor="#FFB3E5FC" />
+
+    <!-- ==================== 内圈点云（半径 1.8）==================== -->
+    <path android:pathData="M54,38 m-1.8,0 a1.8,1.8 0 1,0 3.6,0 a1.8,1.8 0 1,0 -3.6,0"
+        android:fillColor="#CC4DD0E1" />
+    <path android:pathData="M69,46 m-1.8,0 a1.8,1.8 0 1,0 3.6,0 a1.8,1.8 0 1,0 -3.6,0"
+        android:fillColor="#CC4DD0E1" />
+    <path android:pathData="M75,54 m-1.8,0 a1.8,1.8 0 1,0 3.6,0 a1.8,1.8 0 1,0 -3.6,0"
+        android:fillColor="#CC4DD0E1" />
+    <path android:pathData="M69,62 m-1.8,0 a1.8,1.8 0 1,0 3.6,0 a1.8,1.8 0 1,0 -3.6,0"
+        android:fillColor="#CC4DD0E1" />
+    <path android:pathData="M54,70 m-1.8,0 a1.8,1.8 0 1,0 3.6,0 a1.8,1.8 0 1,0 -3.6,0"
+        android:fillColor="#CC4DD0E1" />
+    <path android:pathData="M39,62 m-1.8,0 a1.8,1.8 0 1,0 3.6,0 a1.8,1.8 0 1,0 -3.6,0"
+        android:fillColor="#CC4DD0E1" />
+    <path android:pathData="M33,54 m-1.8,0 a1.8,1.8 0 1,0 3.6,0 a1.8,1.8 0 1,0 -3.6,0"
+        android:fillColor="#CC4DD0E1" />
+    <path android:pathData="M39,46 m-1.8,0 a1.8,1.8 0 1,0 3.6,0 a1.8,1.8 0 1,0 -3.6,0"
+        android:fillColor="#CC4DD0E1" />
+</vector>

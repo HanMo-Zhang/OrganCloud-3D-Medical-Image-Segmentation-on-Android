@@ -1,0 +1,29 @@
+# Android
+*.iml
+.gradle/
+local.properties
+.idea/
+.DS_Store
+build/
+captures/
+.externalNativeBuild
+.cxx
+*.apk
+*.aab
+
+# 交付用的 APK 不提交（308 MB > GitHub 100 MB 单文件限制）
+# 分发请用 GitHub Releases 或网盘，见 ../README_phone.md §4.1
+# !OrganCloud-*.apk
+
+# 打包进 APK 的大资源（由 deploy/ 和 dataset_phone/ 拷进来，见 README.md §2.5）
+app/src/main/assets/models/
+app/src/main/assets/dataset_phone/*
+# 例外：内置病例清单（217 B，代码依赖的配置，必须进 git）
+!app/src/main/assets/dataset_phone/index.json
+
+# 项目产物
+deploy/
+dataset_phone/
+runs_phone/
+__pycache__/
+*.pyc
