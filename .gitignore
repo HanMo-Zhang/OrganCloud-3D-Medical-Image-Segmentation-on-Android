@@ -69,3 +69,7 @@ Thumbs.db
 .vscode/
 .idea/
 *.log
+
+# 签名密钥和密码（绝不能进 git，否则别人能签伪造的 APK）
+Android/keystore/
+Android/keystore.properties

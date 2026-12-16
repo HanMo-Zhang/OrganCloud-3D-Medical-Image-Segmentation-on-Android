@@ -3,6 +3,14 @@ plugins {
     id 'org.jetbrains.kotlin.android'
 }
 
+// 签名配置从 keystore.properties 读（这个文件不进 git，见 .gitignore）
+// 没有它就：release 构建成无签名包（app-release-unsigned.apk），debug 用 Android 默认 key
+def keystorePropsFile = rootProject.file("keystore.properties")
+def keystoreProps = new Properties()
+if (keystorePropsFile.exists()) {
+    keystorePropsFile.withInputStream { keystoreProps.load(it) }
+}
+
 android {
     namespace 'com.example.mobileseg'
     compileSdk 34
@@ -22,14 +30,16 @@ android {
         }
     }
 
-    // 演示用签名（仓库里带了 keystore，方便直接 assembleRelease）
-    // 生产环境请改成从环境变量 / local.properties 读取
+    // 签名配置 —— 密码在 Android/keystore.properties（不进 git）
+    // 仓库里没有 keystore 和密码；要签名请自己生成一个（见 Android/README.md §2.4）
     signingConfigs {
         release {
-            storeFile file("../keystore/organcloud.jks")
-            storePassword "organcloud2024"
-            keyAlias "organcloud"
-            keyPassword "organcloud2024"
+            if (keystorePropsFile.exists()) {
+                storeFile rootProject.file(keystoreProps['storeFile'])
+                storePassword keystoreProps['storePassword']
+                keyAlias keystoreProps['keyAlias']
+                keyPassword keystoreProps['keyPassword']
+            }
         }
     }
 
@@ -39,13 +49,14 @@ android {
             // 混淆风险大于收益（APK 只小 2 MB 左右）
             minifyEnabled false
             shrinkResources false
-            signingConfig signingConfigs.release
+            // 没有 keystore.properties 时不签名 → app-release-unsigned.apk
+            signingConfig keystorePropsFile.exists() ? signingConfigs.release : null
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
         }
         debug {
-            // 用和 release 一样的签名 —— 这样 Android Studio 的 Run 能直接覆盖
-            // 手机上装过的 release 版（否则报 INSTALL_FAILED_UPDATE_INCOMPATIBLE）
-            signingConfig signingConfigs.release
+            // 有 keystore.properties → 用同一签名，能直接覆盖手机上的 release 版
+            // 没有 → 用 Android 默认 debug key
+            signingConfig keystorePropsFile.exists() ? signingConfigs.release : signingConfigs.debug
         }
     }
 

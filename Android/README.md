@@ -168,29 +168,64 @@ app/build/outputs/apk/release/app-release.apk
 > `jlink.exe` 那一步失败。如果只跑 Android Studio GUI 的 Run，它是能过的
 > （走另一条路径）；但命令行 `gradlew` 必须指定 JDK 17。
 
-**签名配置**（`app/build.gradle`）：
+**签名配置**：存在 `Android/keystore.properties`（**不在 git 里**）
+
+```properties
+storeFile=keystore/organcloud.jks
+storePassword=<你的密码>
+keyAlias=organcloud
+keyPassword=<你的密码>
+```
+
+`app/build.gradle` 会读它：
 
 ```gradle
+def keystorePropsFile = rootProject.file("keystore.properties")
+def keystoreProps = new Properties()
+if (keystorePropsFile.exists()) {
+    keystorePropsFile.withInputStream { keystoreProps.load(it) }
+}
+
 signingConfigs {
     release {
-        storeFile file("../keystore/organcloud.jks")
-        storePassword "organcloud2024"
-        keyAlias "organcloud"
-        keyPassword "organcloud2024"
+        if (keystorePropsFile.exists()) {
+            storeFile file(keystoreProps['storeFile'])
+            storePassword keystoreProps['storePassword']
+            keyAlias keystoreProps['keyAlias']
+            keyPassword keystoreProps['keyPassword']
+        }
     }
+}
+
+buildTypes {
+    release { signingConfig keystorePropsFile.exists() ? signingConfigs.release : null }
+    debug   { signingConfig keystorePropsFile.exists() ? signingConfigs.release : signingConfigs.debug }
 }
 ```
 
-| 项 | 值 |
-|---|---|
-| keystore | `Android/keystore/organcloud.jks`（PKCS12） |
-| 别名 | `organcloud` |
-| 密码 | `organcloud2024` |
-| 有效期 | 10000 天 |
-| SHA-256 | `93:8D:29:B5:56:EF:CD:73:13:BE:E7:79:09:AF:9B:83:C1:7B:3E:0B:65:61:43:F9:23:8D:D4:95:18:A5:CC:FB` |
+**没有 `keystore.properties` 时**（比如刚 clone 下来）：
 
-> ⚠️ 这是**演示用签名**，密码写在 build.gradle 里方便直接打包。
-> 上架或分发前请换成自己的 keystore，并把密码移到 `local.properties` 或环境变量。
+| 命令 | 结果 |
+|---|---|
+| `gradlew assembleDebug` | ✅ 用 Android 默认 debug key |
+| `gradlew assembleRelease` | ⚠️ 产 `app-release-unsigned.apk`（无签名，装不上） |
+
+**要自己签名**：
+
+```bash
+keytool -genkeypair -v -keystore keystore/my.jks -alias mykey \
+    -keyalg RSA -keysize 2048 -validity 10000 \
+    -storepass <密码> -keypass <密码> \
+    -dname "CN=YourName, O=Org, C=CN"
+```
+
+然后写 `Android/keystore.properties` 指向它。
+
+> ⚠️ **keystore 和密码不要进 git** —— `.gitignore` 已经排掉 `Android/keystore/` 和
+> `Android/keystore.properties`。
+>
+> **Releases 里那个 APK 是用另一把密钥签的**，你新生成的 keystore 签出来的包
+> 不能覆盖安装它（`INSTALL_FAILED_UPDATE_INCOMPATIBLE`）—— 要先卸载旧版。
 
 **APK 特点**：
 
